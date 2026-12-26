@@ -88,7 +88,7 @@ struct TapRunnerHandler: HTTPHandler {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { exit(0) }
     }
 
-    private static func respond(_ object: [String: Any]) throws -> HTTPResponse {
+    nonisolated private static func respond(_ object: [String: Any]) throws -> HTTPResponse {
         HTTPResponse(statusCode: .ok, headers: [.contentType: "application/json"],
                      body: try JSONSerialization.data(withJSONObject: object))
     }
