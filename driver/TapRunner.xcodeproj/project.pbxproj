@@ -1,0 +1,779 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0BBB2F35D293B1B460833E00 /* XCUIApplicationProcess+FBQuiescence.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C2F476FEEAA41D5FB650079 /* XCUIApplicationProcess+FBQuiescence.m */; };
+		0DB7BD25959481E28A849AAE /* FlowScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDB8BB8C4991B7CEF9ACD18 /* FlowScript.swift */; };
+		123731EAEEA97BA995C6BBC0 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A21CB0418283F7D0906702E /* StringExtensions.swift */; };
+		158B03EB5D0F44D37182241F /* token.txt in Resources */ = {isa = PBXBuildFile; fileRef = FE0C979CF4E8ABA17DCDE96B /* token.txt */; };
+		19BA538805499648D66BA310 /* App.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73B320C54F1D7377B29E729D /* App.xcframework */; };
+		1C46D1A22AD797E671FAFFAD /* Server.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E3125B31A10F9307DA58A0 /* Server.swift */; };
+		1EA2FD3DE29DAC8935994197 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63065E299F1A5D55C58C6E0C /* AppError.swift */; };
+		215BD5CA5B94F35FB4593247 /* FlowRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC50016E145795DB89CADD9C /* FlowRunner.swift */; };
+		2DDDBB55D6AD71C379CAEF4D /* FlowFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7CBC67BAA75AC7E57AF771 /* FlowFiles.swift */; };
+		2DE003D7DC9DC04102320BFD /* RunManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9723C5F7CAEE926327EA08B /* RunManager.swift */; };
+		341E2C33EFAF8DF4A3580269 /* Flutter.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8FB1034E203E530F57DA7256 /* Flutter.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		39F46EAD02E5EE99A0198E46 /* AXClientProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = 118582A327ACC78CFCAC8E77 /* AXClientProxy.m */; };
+		3BEC37C73DAD71621CC4586D /* PointerEventPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51A041B8E34711A66135D4B /* PointerEventPath.swift */; };
+		41E03F9347316B53DECAEBBF /* Flutter.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8FB1034E203E530F57DA7256 /* Flutter.xcframework */; };
+		4615865E642BF4779F8FBF5C /* TextInputHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FCFF2639734FB18BDA0CD77 /* TextInputHelper.swift */; };
+		4C554DCF3712CE368258B63B /* HostedHierarchy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D466D159080482A2FD5AE909 /* HostedHierarchy.swift */; };
+		4EB1ED66F8F0B857C1201932 /* FBLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 7A07712D72F2ACBA3FD80CCE /* FBLogger.m */; };
+		5081B676C0118B1820F8310D /* FBConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = C9B6F4F4951BE29F37E427D9 /* FBConfiguration.m */; };
+		5291C8E14D6DAE34345A6180 /* AXFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DAF091632D803F81945DD92 /* AXFrame.swift */; };
+		7030AA9D5BAED29CBCA62C7C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F5547C52113C777D1C3C8B16 /* Foundation.framework */; };
+		8984D44D1F7296126F97AC2C /* App.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 73B320C54F1D7377B29E729D /* App.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		98AF8013EDB51FF003427612 /* Phone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F622096CEA7651C5BE30597 /* Phone.swift */; };
+		9FAA2405F15EDCCF35D8092E /* RunningApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89413A609F8CBF3CFDADF0D /* RunningApp.swift */; };
+		A17E7A8FB88421BB7CAE419A /* Awake.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BE89986B8807395FD2F19A /* Awake.swift */; };
+		AEF4794824DA66F917EF524F /* ScreenReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2D4695ADD1D6116AE20804 /* ScreenReader.swift */; };
+		B50E44DAF978B154DF764861 /* XCUIApplication+Helper.m in Sources */ = {isa = PBXBuildFile; fileRef = 3F6028A86E0D91F7C5ED9D6B /* XCUIApplication+Helper.m */; };
+		B6B14BD3A5DC7374BFFF29E1 /* AXElement+XCTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB650840097F6B722952EAE /* AXElement+XCTest.swift */; };
+		C0F5E8CC8039719746453B0E /* AXClientSwizzler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAD8542402682C9C9BA9DFEA /* AXClientSwizzler.swift */; };
+		C318CED6F7DD7112A495248B /* EventRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E403EAC838AB69C518F107 /* EventRecord.swift */; };
+		C3BBA6BE84F1251C2B2C40E2 /* FlyingFox in Frameworks */ = {isa = PBXBuildFile; productRef = 31080AB3765284F14DF14F93 /* FlyingFox */; };
+		C518CD4F7C1979CCC27A2E12 /* SelfTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C23BD98FEF1C680E648F265D /* SelfTests.swift */; };
+		CC874A44CC677BD4FDCE8A3E /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A291FB021FA7FE415C629D1 /* Commands.swift */; };
+		CE1D65E698722C994CAD4864 /* AXElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = B593C328EC4AA33CDF349136 /* AXElement.swift */; };
+		D208BD41DE804BF38ED216D0 /* ScreenSizeHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4131EFB07D42A091DFB4D934 /* ScreenSizeHelper.swift */; };
+		D7FA080F975DEA6C740C4684 /* XCUIApplication+FBQuiescence.m in Sources */ = {isa = PBXBuildFile; fileRef = 24681097E1D78A780AD526BA /* XCUIApplication+FBQuiescence.m */; };
+		D82F18B98979DF01E3C537DC /* ElementQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FAE3159C6740071F823CF19 /* ElementQuery.swift */; };
+		E45DE331DE7E3E063902F7D8 /* RunnerDaemonProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D75FFBF88C44FED1F0146BEE /* RunnerDaemonProxy.swift */; };
+		EFF582F4BF96FB7ACE284BD1 /* XCTestDaemonsProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = A400C937CF5EDDD604E4D903 /* XCTestDaemonsProxy.m */; };
+		F08450DF8B1A199CB6CF9D36 /* ElementType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31DB1BFDDF06523193BC33BF /* ElementType.swift */; };
+		F588C640BFE506E4B8108B27 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF0E3D2DA427A9B4447094D /* Logger.swift */; };
+		F5EC90BD4DB2B9086BBB908D /* XCUIElement+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5CBDB4422EBD32778CD76F /* XCUIElement+Extensions.swift */; };
+		F9CF5CDE3BE87FA2C26D31F4 /* KeyModifierFlags.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0B28195DF7E275ACB8FCA5 /* KeyModifierFlags.swift */; };
+		FE4443A4ECBB2FDE36F3CCE2 /* XCAXClient_iOS+FBSnapshotReqParams.m in Sources */ = {isa = PBXBuildFile; fileRef = 04BE05060F5D6F47E9E4D1C1 /* XCAXClient_iOS+FBSnapshotReqParams.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		90EC5E13BD3A53C9E1C0DCDC /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				8984D44D1F7296126F97AC2C /* App.xcframework in Embed Frameworks */,
+				341E2C33EFAF8DF4A3580269 /* Flutter.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04BE05060F5D6F47E9E4D1C1 /* XCAXClient_iOS+FBSnapshotReqParams.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "XCAXClient_iOS+FBSnapshotReqParams.m"; path = "Categories/XCAXClient_iOS+FBSnapshotReqParams.m"; sourceTree = "<group>"; };
+		07B9F19868D101A32A11E91D /* XCTestSuiteRun.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestSuiteRun.h; path = PrivateHeaders/XCTest/XCTestSuiteRun.h; sourceTree = "<group>"; };
+		087785502D498BE2DDEE5338 /* NSValue-XCTestAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSValue-XCTestAdditions.h"; path = "PrivateHeaders/XCTest/NSValue-XCTestAdditions.h"; sourceTree = "<group>"; };
+		0A291FB021FA7FE415C629D1 /* Commands.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
+		0DAF091632D803F81945DD92 /* AXFrame.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AXFrame.swift; sourceTree = "<group>"; };
+		0F622096CEA7651C5BE30597 /* Phone.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Phone.swift; sourceTree = "<group>"; };
+		118582A327ACC78CFCAC8E77 /* AXClientProxy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AXClientProxy.m; path = Utilities/AXClientProxy.m; sourceTree = "<group>"; };
+		118F1F0DC24B1CEFAFB4B70C /* XCTRunnerAutomationSession.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTRunnerAutomationSession.h; path = PrivateHeaders/XCTest/XCTRunnerAutomationSession.h; sourceTree = "<group>"; };
+		1235FB2FDDB9886ADDC8C781 /* XCTestSuite.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestSuite.h; path = PrivateHeaders/XCTest/XCTestSuite.h; sourceTree = "<group>"; };
+		1335671CDBF69754EB541CBA /* XCTestCaseRun.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestCaseRun.h; path = PrivateHeaders/XCTest/XCTestCaseRun.h; sourceTree = "<group>"; };
+		1345422D4B46402BA28BD1A8 /* UIGestureRecognizer-RecordingAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIGestureRecognizer-RecordingAdditions.h"; path = "PrivateHeaders/XCTest/UIGestureRecognizer-RecordingAdditions.h"; sourceTree = "<group>"; };
+		14DFD93BB985498DD4F0E1C4 /* XCUIDevice.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIDevice.h; path = PrivateHeaders/XCTest/XCUIDevice.h; sourceTree = "<group>"; };
+		167399AF16D9D51CAAD4FB2E /* XCUICoordinate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUICoordinate.h; path = PrivateHeaders/XCTest/XCUICoordinate.h; sourceTree = "<group>"; };
+		18B5F1A9A82014CEFC890553 /* _XCTestCaseInterruptionException.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTestCaseInterruptionException.h; path = PrivateHeaders/XCTest/_XCTestCaseInterruptionException.h; sourceTree = "<group>"; };
+		1C65D58D1FCEE65381ACA99D /* XCUIElement.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIElement.h; path = PrivateHeaders/XCTest/XCUIElement.h; sourceTree = "<group>"; };
+		1C92EB0376AE80A62C7DFE1C /* XCTRunnerIDESession.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTRunnerIDESession.h; path = PrivateHeaders/XCTest/XCTRunnerIDESession.h; sourceTree = "<group>"; };
+		1F85CAB469DBCB326867ACC3 /* XCAccessibilityElement.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCAccessibilityElement.h; path = Utilities/XCAccessibilityElement.h; sourceTree = "<group>"; };
+		1FAE3159C6740071F823CF19 /* ElementQuery.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ElementQuery.swift; sourceTree = "<group>"; };
+		245179D4CFC52EBEB7015AA1 /* XCActivityRecord.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCActivityRecord.h; path = PrivateHeaders/XCTest/XCActivityRecord.h; sourceTree = "<group>"; };
+		24681097E1D78A780AD526BA /* XCUIApplication+FBQuiescence.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "XCUIApplication+FBQuiescence.m"; path = "Categories/XCUIApplication+FBQuiescence.m"; sourceTree = "<group>"; };
+		250464941BDF4B4CCAD77D44 /* XCTWaiter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTWaiter.h; path = PrivateHeaders/XCTest/XCTWaiter.h; sourceTree = "<group>"; };
+		2A98885C0186B40705979134 /* XCTestExpectation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestExpectation.h; path = PrivateHeaders/XCTest/XCTestExpectation.h; sourceTree = "<group>"; };
+		2B2D4695ADD1D6116AE20804 /* ScreenReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenReader.swift; sourceTree = "<group>"; };
+		2CDAA1F10EE94F2BFDAA2E6C /* XCUIApplication.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIApplication.h; path = PrivateHeaders/XCTest/XCUIApplication.h; sourceTree = "<group>"; };
+		2D6F3B6211D4E204AD545141 /* XCTElementSetTransformer-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTElementSetTransformer-Protocol.h"; path = "PrivateHeaders/XCTest/XCTElementSetTransformer-Protocol.h"; sourceTree = "<group>"; };
+		2D87EF25CD0857420C203A2F /* XCPointerEventPath.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCPointerEventPath.h; path = PrivateHeaders/XCTest/XCPointerEventPath.h; sourceTree = "<group>"; };
+		2DDAFDEB3CF8CBEA33FBF758 /* CDStructures.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CDStructures.h; path = PrivateHeaders/XCTest/CDStructures.h; sourceTree = "<group>"; };
+		2E734FB81838221F9F81A8D1 /* XCUIScreenDataSource-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCUIScreenDataSource-Protocol.h"; path = "PrivateHeaders/XCTest/XCUIScreenDataSource-Protocol.h"; sourceTree = "<group>"; };
+		30F6CB3D24310CB4A3E99DBD /* XCSymbolicatorHolder.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCSymbolicatorHolder.h; path = PrivateHeaders/XCTest/XCSymbolicatorHolder.h; sourceTree = "<group>"; };
+		319C4F2B63DB44F6248FEF85 /* XCTestExpectationDelegate-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTestExpectationDelegate-Protocol.h"; path = "PrivateHeaders/XCTest/XCTestExpectationDelegate-Protocol.h"; sourceTree = "<group>"; };
+		31DB1BFDDF06523193BC33BF /* ElementType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ElementType.swift; sourceTree = "<group>"; };
+		34AE5570483AB4401D951061 /* _XCTWaiterImpl.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTWaiterImpl.h; path = PrivateHeaders/XCTest/_XCTWaiterImpl.h; sourceTree = "<group>"; };
+		3857B09EBC92B5128DA53856 /* XCTNSPredicateExpectationObject-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTNSPredicateExpectationObject-Protocol.h"; path = "PrivateHeaders/XCTest/XCTNSPredicateExpectationObject-Protocol.h"; sourceTree = "<group>"; };
+		38607A4B363EE732159AE6FE /* XCTNSNotificationExpectation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTNSNotificationExpectation.h; path = PrivateHeaders/XCTest/XCTNSNotificationExpectation.h; sourceTree = "<group>"; };
+		3BFE96BE3FDC667827585572 /* XCTestObserver.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestObserver.h; path = PrivateHeaders/XCTest/XCTestObserver.h; sourceTree = "<group>"; };
+		3F6028A86E0D91F7C5ED9D6B /* XCUIApplication+Helper.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "XCUIApplication+Helper.m"; path = "Categories/XCUIApplication+Helper.m"; sourceTree = "<group>"; };
+		40288A35B20A2515F7999D17 /* _XCTestSuiteImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTestSuiteImplementation.h; path = PrivateHeaders/XCTest/_XCTestSuiteImplementation.h; sourceTree = "<group>"; };
+		4120C8DBDFFD0DB9D01D0EB9 /* XCUIElementAsynchronousHandlerWrapper.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIElementAsynchronousHandlerWrapper.h; path = PrivateHeaders/XCTest/XCUIElementAsynchronousHandlerWrapper.h; sourceTree = "<group>"; };
+		4131EFB07D42A091DFB4D934 /* ScreenSizeHelper.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenSizeHelper.swift; sourceTree = "<group>"; };
+		41A5A7728D653451B635164F /* XCTestManager_TestsInterface-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTestManager_TestsInterface-Protocol.h"; path = "PrivateHeaders/XCTest/XCTestManager_TestsInterface-Protocol.h"; sourceTree = "<group>"; };
+		425CE49B83F7FE6F2AD3EC79 /* XCTDarwinNotificationExpectation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTDarwinNotificationExpectation.h; path = PrivateHeaders/XCTest/XCTDarwinNotificationExpectation.h; sourceTree = "<group>"; };
+		4301D216895DE34D1053735E /* XCTest.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTest.h; path = PrivateHeaders/XCTest/XCTest.h; sourceTree = "<group>"; };
+		4439884AFE6AFBDA02006BE0 /* XCTestDaemonsProxy.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestDaemonsProxy.h; path = Utilities/XCTestDaemonsProxy.h; sourceTree = "<group>"; };
+		45B49F1D70E096FAA9D3F950 /* XCTestConfiguration.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestConfiguration.h; path = PrivateHeaders/XCTest/XCTestConfiguration.h; sourceTree = "<group>"; };
+		4665A96EA9CBBF26F4716DF6 /* XCTWaiterManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTWaiterManager.h; path = PrivateHeaders/XCTest/XCTWaiterManager.h; sourceTree = "<group>"; };
+		48CCCF397F37277D89A02ED5 /* XCApplicationQuery.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCApplicationQuery.h; path = PrivateHeaders/XCTest/XCApplicationQuery.h; sourceTree = "<group>"; };
+		48EF30136C993D3D3847E183 /* _XCKVOExpectationImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCKVOExpectationImplementation.h; path = PrivateHeaders/XCTest/_XCKVOExpectationImplementation.h; sourceTree = "<group>"; };
+		48FEB870068ACE7FAB98366E /* XCTAXClient-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTAXClient-Protocol.h"; path = "PrivateHeaders/XCTest/XCTAXClient-Protocol.h"; sourceTree = "<group>"; };
+		4E65E8EF05632CF1AE56DC95 /* XCUIApplicationProcess+FBQuiescence.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCUIApplicationProcess+FBQuiescence.h"; path = "Categories/XCUIApplicationProcess+FBQuiescence.h"; sourceTree = "<group>"; };
+		4EB650840097F6B722952EAE /* AXElement+XCTest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "AXElement+XCTest.swift"; sourceTree = "<group>"; };
+		4FB1FDEAC50C18A194464ACD /* XCUIRecorderNodeFinder.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIRecorderNodeFinder.h; path = PrivateHeaders/XCTest/XCUIRecorderNodeFinder.h; sourceTree = "<group>"; };
+		50E403EAC838AB69C518F107 /* EventRecord.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventRecord.swift; sourceTree = "<group>"; };
+		55F52FE8DE8319531EF18710 /* _XCTestExpectationImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTestExpectationImplementation.h; path = PrivateHeaders/XCTest/_XCTestExpectationImplementation.h; sourceTree = "<group>"; };
+		56EEFD780497A5B1D2895536 /* XCTAutomationTarget-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTAutomationTarget-Protocol.h"; path = "PrivateHeaders/XCTest/XCTAutomationTarget-Protocol.h"; sourceTree = "<group>"; };
+		5A21CB0418283F7D0906702E /* StringExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StringExtensions.swift; sourceTree = "<group>"; };
+		5B2AAA880783B792340BA6B2 /* UIPanGestureRecognizer-RecordingAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIPanGestureRecognizer-RecordingAdditions.h"; path = "PrivateHeaders/XCTest/UIPanGestureRecognizer-RecordingAdditions.h"; sourceTree = "<group>"; };
+		5BC4049E36FFB9DCCC3165D0 /* XCTestLog.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestLog.h; path = PrivateHeaders/XCTest/XCTestLog.h; sourceTree = "<group>"; };
+		5C5791120304976FB7F7CE8C /* FBLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FBLogger.h; path = Utilities/FBLogger.h; sourceTree = "<group>"; };
+		5E98CE910BF214F1CA45ED3C /* XCKeyboardKeyMap.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCKeyboardKeyMap.h; path = PrivateHeaders/XCTest/XCKeyboardKeyMap.h; sourceTree = "<group>"; };
+		5FCFF2639734FB18BDA0CD77 /* TextInputHelper.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TextInputHelper.swift; sourceTree = "<group>"; };
+		600527F743BFF820013546F2 /* UISwipeGestureRecognizer-RecordingAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UISwipeGestureRecognizer-RecordingAdditions.h"; path = "PrivateHeaders/XCTest/UISwipeGestureRecognizer-RecordingAdditions.h"; sourceTree = "<group>"; };
+		605CD28F3106C9F9509BFFA2 /* XCUIElementQuery.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIElementQuery.h; path = PrivateHeaders/XCTest/XCUIElementQuery.h; sourceTree = "<group>"; };
+		62A417263EEC75758EF96ECB /* XCKeyboardInputSolver.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCKeyboardInputSolver.h; path = PrivateHeaders/XCTest/XCKeyboardInputSolver.h; sourceTree = "<group>"; };
+		62DEB318F833988D7126F3AE /* XCTestProbe.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestProbe.h; path = PrivateHeaders/XCTest/XCTestProbe.h; sourceTree = "<group>"; };
+		63065E299F1A5D55C58C6E0C /* AppError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
+		63E3125B31A10F9307DA58A0 /* Server.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Server.swift; sourceTree = "<group>"; };
+		64A28FBDF9719D7378F338B2 /* NSString-XCTAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSString-XCTAdditions.h"; path = "PrivateHeaders/XCTest/NSString-XCTAdditions.h"; sourceTree = "<group>"; };
+		64B9713BA139AA86B65EDECC /* XCTAsyncActivity.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTAsyncActivity.h; path = PrivateHeaders/XCTest/XCTAsyncActivity.h; sourceTree = "<group>"; };
+		64EA448ABE78850B9B2E164D /* XCTestWaiter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestWaiter.h; path = PrivateHeaders/XCTest/XCTestWaiter.h; sourceTree = "<group>"; };
+		67A22AD2AE66B549B053E846 /* _XCInternalTestRun.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCInternalTestRun.h; path = PrivateHeaders/XCTest/_XCInternalTestRun.h; sourceTree = "<group>"; };
+		6DC85B126F55332103AE0E37 /* _XCTestCaseImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTestCaseImplementation.h; path = PrivateHeaders/XCTest/_XCTestCaseImplementation.h; sourceTree = "<group>"; };
+		70818C4523EAD32515C1B5DD /* TapRunner.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TapRunner.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		725715B3070E4CFC8CF976BE /* XCTestObservation-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTestObservation-Protocol.h"; path = "PrivateHeaders/XCTest/XCTestObservation-Protocol.h"; sourceTree = "<group>"; };
+		73B320C54F1D7377B29E729D /* App.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = App.xcframework; path = ../build/frameworks/Release/App.xcframework; sourceTree = "<group>"; };
+		7406E0232051A720B6AAB727 /* XCAXClient_iOS.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCAXClient_iOS.h; path = PrivateHeaders/XCTest/XCAXClient_iOS.h; sourceTree = "<group>"; };
+		76804B730CAAFEF5332E5055 /* XCKeyboardLayout.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCKeyboardLayout.h; path = PrivateHeaders/XCTest/XCKeyboardLayout.h; sourceTree = "<group>"; };
+		77CD82909CAA6D3304C9FE59 /* XCUIRecorderTimingMessage.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIRecorderTimingMessage.h; path = PrivateHeaders/XCTest/XCUIRecorderTimingMessage.h; sourceTree = "<group>"; };
+		7A07712D72F2ACBA3FD80CCE /* FBLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FBLogger.m; path = Utilities/FBLogger.m; sourceTree = "<group>"; };
+		7CDB8BB8C4991B7CEF9ACD18 /* FlowScript.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlowScript.swift; sourceTree = "<group>"; };
+		7D6E14063E9144822A59F051 /* XCTWaiterDelegate-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTWaiterDelegate-Protocol.h"; path = "PrivateHeaders/XCTest/XCTWaiterDelegate-Protocol.h"; sourceTree = "<group>"; };
+		7E5CBDB4422EBD32778CD76F /* XCUIElement+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "XCUIElement+Extensions.swift"; sourceTree = "<group>"; };
+		7F88542D0E0C01D1D053FB85 /* _XCTNSNotificationExpectationImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTNSNotificationExpectationImplementation.h; path = PrivateHeaders/XCTest/_XCTNSNotificationExpectationImplementation.h; sourceTree = "<group>"; };
+		80BF976051E878492853F13F /* XCDebugLogDelegate-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCDebugLogDelegate-Protocol.h"; path = "PrivateHeaders/XCTest/XCDebugLogDelegate-Protocol.h"; sourceTree = "<group>"; };
+		819FBA5B1FA2645EB1BC3E54 /* XCSynthesizedEventRecord.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCSynthesizedEventRecord.h; path = PrivateHeaders/XCTest/XCSynthesizedEventRecord.h; sourceTree = "<group>"; };
+		820103C1AF5FEB5FCC2990BC /* XCKeyMappingPath.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCKeyMappingPath.h; path = PrivateHeaders/XCTest/XCKeyMappingPath.h; sourceTree = "<group>"; };
+		8531E2D72D0988CB577EB7D9 /* AXClientProxy.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AXClientProxy.h; path = Utilities/AXClientProxy.h; sourceTree = "<group>"; };
+		86D60ACBA9F6CC38FEEE4007 /* XCTWaiterDelegatePrivate-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTWaiterDelegatePrivate-Protocol.h"; path = "PrivateHeaders/XCTest/XCTWaiterDelegatePrivate-Protocol.h"; sourceTree = "<group>"; };
+		86EE3097120ED3A7823CAD01 /* XCSymbolicationRecord.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCSymbolicationRecord.h; path = PrivateHeaders/XCTest/XCSymbolicationRecord.h; sourceTree = "<group>"; };
+		8C2F476FEEAA41D5FB650079 /* XCUIApplicationProcess+FBQuiescence.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "XCUIApplicationProcess+FBQuiescence.m"; path = "Categories/XCUIApplicationProcess+FBQuiescence.m"; sourceTree = "<group>"; };
+		8FB1034E203E530F57DA7256 /* Flutter.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = Flutter.xcframework; path = ../build/frameworks/Release/Flutter.xcframework; sourceTree = "<group>"; };
+		91BDC8F89A1F29A7C643DC45 /* XCTKVOExpectation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTKVOExpectation.h; path = PrivateHeaders/XCTest/XCTKVOExpectation.h; sourceTree = "<group>"; };
+		934DEB869D948B763AFBAD40 /* XCTestCase.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestCase.h; path = PrivateHeaders/XCTest/XCTestCase.h; sourceTree = "<group>"; };
+		939E865AB59C50DE55E55F12 /* XCTAsyncActivity-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTAsyncActivity-Protocol.h"; path = "PrivateHeaders/XCTest/XCTAsyncActivity-Protocol.h"; sourceTree = "<group>"; };
+		951095CC4671619D73BE616A /* _XCTestObservationCenterImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTestObservationCenterImplementation.h; path = PrivateHeaders/XCTest/_XCTestObservationCenterImplementation.h; sourceTree = "<group>"; };
+		957CB766B47E9C6880DF6985 /* XCUIApplication+Helper.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCUIApplication+Helper.h"; path = "Categories/XCUIApplication+Helper.h"; sourceTree = "<group>"; };
+		95E511D6609361DE25722265 /* XCSourceCodeTreeNodeEnumerator.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCSourceCodeTreeNodeEnumerator.h; path = PrivateHeaders/XCTest/XCSourceCodeTreeNodeEnumerator.h; sourceTree = "<group>"; };
+		96CB7CC53EDBD12C94E6685D /* XCTestRun.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestRun.h; path = PrivateHeaders/XCTest/XCTestRun.h; sourceTree = "<group>"; };
+		98F6AD4716535FFAFC8486C9 /* XCApplicationMonitor_iOS.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCApplicationMonitor_iOS.h; path = PrivateHeaders/XCTest/XCApplicationMonitor_iOS.h; sourceTree = "<group>"; };
+		99F4AE5D97952CD7256D4DBA /* Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Bridging-Header.h"; sourceTree = "<group>"; };
+		9A546ED5F792BA397565DF5D /* XCUIScreen.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIScreen.h; path = PrivateHeaders/XCTest/XCUIScreen.h; sourceTree = "<group>"; };
+		9C876BB87AAD4C473CF78334 /* _XCTDarwinNotificationExpectationImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTDarwinNotificationExpectationImplementation.h; path = PrivateHeaders/XCTest/_XCTDarwinNotificationExpectationImplementation.h; sourceTree = "<group>"; };
+		9E8B0E73A1B3C54BF53795B0 /* XCTMetric.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTMetric.h; path = PrivateHeaders/XCTest/XCTMetric.h; sourceTree = "<group>"; };
+		9E8B24F49A00A9A625A167DA /* XCTestManager_ManagerInterface-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTestManager_ManagerInterface-Protocol.h"; path = "PrivateHeaders/XCTest/XCTestManager_ManagerInterface-Protocol.h"; sourceTree = "<group>"; };
+		A17CBFF69BA003FFB4C468F2 /* XCUIHitPointResult.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIHitPointResult.h; path = PrivateHeaders/XCTest/XCUIHitPointResult.h; sourceTree = "<group>"; };
+		A26C435D3015DC71DA019BE1 /* XCAXClient_iOS+FBSnapshotReqParams.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCAXClient_iOS+FBSnapshotReqParams.h"; path = "Categories/XCAXClient_iOS+FBSnapshotReqParams.h"; sourceTree = "<group>"; };
+		A400C937CF5EDDD604E4D903 /* XCTestDaemonsProxy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = XCTestDaemonsProxy.m; path = Utilities/XCTestDaemonsProxy.m; sourceTree = "<group>"; };
+		A51A041B8E34711A66135D4B /* PointerEventPath.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PointerEventPath.swift; sourceTree = "<group>"; };
+		A5BE89986B8807395FD2F19A /* Awake.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Awake.swift; sourceTree = "<group>"; };
+		A98EF1889BF9CB72E8E5A746 /* XCTUIApplicationMonitor-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTUIApplicationMonitor-Protocol.h"; path = "PrivateHeaders/XCTest/XCTUIApplicationMonitor-Protocol.h"; sourceTree = "<group>"; };
+		AA326D740DD6284FCC804B58 /* XCUIApplicationProcess.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIApplicationProcess.h; path = PrivateHeaders/XCTest/XCUIApplicationProcess.h; sourceTree = "<group>"; };
+		ABF538931F2F1CABD708002E /* XCPointerEvent.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCPointerEvent.h; path = PrivateHeaders/XCTest/XCPointerEvent.h; sourceTree = "<group>"; };
+		AD1C402D2CC27DDAD180A005 /* XCTestManager_IDEInterface-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTestManager_IDEInterface-Protocol.h"; path = "PrivateHeaders/XCTest/XCTestManager_IDEInterface-Protocol.h"; sourceTree = "<group>"; };
+		ADCBACD4F8D06E552A9378D9 /* UITapGestureRecognizer-RecordingAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UITapGestureRecognizer-RecordingAdditions.h"; path = "PrivateHeaders/XCTest/UITapGestureRecognizer-RecordingAdditions.h"; sourceTree = "<group>"; };
+		AE0B28195DF7E275ACB8FCA5 /* KeyModifierFlags.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeyModifierFlags.swift; sourceTree = "<group>"; };
+		AE7E19EFA732EFF5A11DE202 /* XCTestDriverInterface-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTestDriverInterface-Protocol.h"; path = "PrivateHeaders/XCTest/XCTestDriverInterface-Protocol.h"; sourceTree = "<group>"; };
+		B024BABFFB732814952554AE /* XCTRunnerDaemonSession.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTRunnerDaemonSession.h; path = PrivateHeaders/XCTest/XCTRunnerDaemonSession.h; sourceTree = "<group>"; };
+		B4B0D8FA60F3FC8937A0A368 /* XCTTestRunSession.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTTestRunSession.h; path = PrivateHeaders/XCTest/XCTTestRunSession.h; sourceTree = "<group>"; };
+		B593C328EC4AA33CDF349136 /* AXElement.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AXElement.swift; sourceTree = "<group>"; };
+		B9EDA0B6C3F27980179692F9 /* XCEventGenerator.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCEventGenerator.h; path = PrivateHeaders/XCTest/XCEventGenerator.h; sourceTree = "<group>"; };
+		BA05C6F7A3DB6C4B3330F706 /* XCApplicationMonitor.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCApplicationMonitor.h; path = PrivateHeaders/XCTest/XCApplicationMonitor.h; sourceTree = "<group>"; };
+		BC50016E145795DB89CADD9C /* FlowRunner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlowRunner.swift; sourceTree = "<group>"; };
+		BC53FC8F096221F2F80B2DEB /* XCTestDriver.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestDriver.h; path = PrivateHeaders/XCTest/XCTestDriver.h; sourceTree = "<group>"; };
+		C0FBC55280C13831585E4198 /* XCTestObservationCenter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestObservationCenter.h; path = PrivateHeaders/XCTest/XCTestObservationCenter.h; sourceTree = "<group>"; };
+		C23BD98FEF1C680E648F265D /* SelfTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SelfTests.swift; sourceTree = "<group>"; };
+		C58C4907D4BD0A7922498889 /* UILongPressGestureRecognizer-RecordingAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UILongPressGestureRecognizer-RecordingAdditions.h"; path = "PrivateHeaders/XCTest/UILongPressGestureRecognizer-RecordingAdditions.h"; sourceTree = "<group>"; };
+		C9B6F4F4951BE29F37E427D9 /* FBConfiguration.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FBConfiguration.m; path = Utilities/FBConfiguration.m; sourceTree = "<group>"; };
+		CBF0E3D2DA427A9B4447094D /* Logger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		D020AF7D02FA16EE59C7B2E6 /* XCTestMisuseObserver.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestMisuseObserver.h; path = PrivateHeaders/XCTest/XCTestMisuseObserver.h; sourceTree = "<group>"; };
+		D071461E78E60FDC39109B47 /* XCTestCaseSuite.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestCaseSuite.h; path = PrivateHeaders/XCTest/XCTestCaseSuite.h; sourceTree = "<group>"; };
+		D466D159080482A2FD5AE909 /* HostedHierarchy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HostedHierarchy.swift; sourceTree = "<group>"; };
+		D72F456367CA77B29F33F9B8 /* XCTestContext.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestContext.h; path = PrivateHeaders/XCTest/XCTestContext.h; sourceTree = "<group>"; };
+		D75FFBF88C44FED1F0146BEE /* RunnerDaemonProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RunnerDaemonProxy.swift; sourceTree = "<group>"; };
+		D7B93DA597608D20153F03FF /* XCUIRecorderNodeFinderMatch.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIRecorderNodeFinderMatch.h; path = PrivateHeaders/XCTest/XCUIRecorderNodeFinderMatch.h; sourceTree = "<group>"; };
+		D89413A609F8CBF3CFDADF0D /* RunningApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RunningApp.swift; sourceTree = "<group>"; };
+		D9723C5F7CAEE926327EA08B /* RunManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RunManager.swift; sourceTree = "<group>"; };
+		DA37A7C66CD0BC80CAFD69E4 /* XCTestExpectationWaiter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestExpectationWaiter.h; path = PrivateHeaders/XCTest/XCTestExpectationWaiter.h; sourceTree = "<group>"; };
+		DBC2B4B6C16C74EA086429EA /* XCUIElementHitPointCoordinate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIElementHitPointCoordinate.h; path = PrivateHeaders/XCTest/XCUIElementHitPointCoordinate.h; sourceTree = "<group>"; };
+		DD129FE75D222834692BD3BB /* XCUIApplicationImpl.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIApplicationImpl.h; path = PrivateHeaders/XCTest/XCUIApplicationImpl.h; sourceTree = "<group>"; };
+		DD86E8EB96F7301A6A9E604F /* _XCTestImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTestImplementation.h; path = PrivateHeaders/XCTest/_XCTestImplementation.h; sourceTree = "<group>"; };
+		E47DA61A9532C190BC18D4E1 /* FBConfiguration.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FBConfiguration.h; path = Utilities/FBConfiguration.h; sourceTree = "<group>"; };
+		EAC296A98815081A5FF8102E /* XCTestContextScope.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTestContextScope.h; path = PrivateHeaders/XCTest/XCTestContextScope.h; sourceTree = "<group>"; };
+		EAD8542402682C9C9BA9DFEA /* AXClientSwizzler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AXClientSwizzler.swift; sourceTree = "<group>"; };
+		EDE527183D62E1F0AF7B1057 /* XCTNSPredicateExpectation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCTNSPredicateExpectation.h; path = PrivateHeaders/XCTest/XCTNSPredicateExpectation.h; sourceTree = "<group>"; };
+		EE352C8BC0B487D5B026A5BF /* XCUIRecorderUtilities.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCUIRecorderUtilities.h; path = PrivateHeaders/XCTest/XCUIRecorderUtilities.h; sourceTree = "<group>"; };
+		EE7CBC67BAA75AC7E57AF771 /* FlowFiles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlowFiles.swift; sourceTree = "<group>"; };
+		EF63E4CD99A617D6FC95EF23 /* _XCTNSPredicateExpectationImplementation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = _XCTNSPredicateExpectationImplementation.h; path = PrivateHeaders/XCTest/_XCTNSPredicateExpectationImplementation.h; sourceTree = "<group>"; };
+		EF801CFF464B994246667E3D /* XCSourceCodeTreeNode.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCSourceCodeTreeNode.h; path = PrivateHeaders/XCTest/XCSourceCodeTreeNode.h; sourceTree = "<group>"; };
+		F04892EBE931D476724F4817 /* UIPinchGestureRecognizer-RecordingAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIPinchGestureRecognizer-RecordingAdditions.h"; path = "PrivateHeaders/XCTest/UIPinchGestureRecognizer-RecordingAdditions.h"; sourceTree = "<group>"; };
+		F0C1B26638943C9DABC88E55 /* XCSourceCodeRecording.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = XCSourceCodeRecording.h; path = PrivateHeaders/XCTest/XCSourceCodeRecording.h; sourceTree = "<group>"; };
+		F5547C52113C777D1C3C8B16 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		F78638EE9A2219BAA09F173D /* XCTTestRunSessionDelegate-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTTestRunSessionDelegate-Protocol.h"; path = "PrivateHeaders/XCTest/XCTTestRunSessionDelegate-Protocol.h"; sourceTree = "<group>"; };
+		FC4C607A43F9700C66F683AC /* XCUIApplication+FBQuiescence.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCUIApplication+FBQuiescence.h"; path = "Categories/XCUIApplication+FBQuiescence.h"; sourceTree = "<group>"; };
+		FE0C979CF4E8ABA17DCDE96B /* token.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = token.txt; sourceTree = "<group>"; };
+		FF9A2D967DA58F14DEF2FB69 /* XCTWaiterManagement-Protocol.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "XCTWaiterManagement-Protocol.h"; path = "PrivateHeaders/XCTest/XCTWaiterManagement-Protocol.h"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		721073718ECD68D7CDF2BED1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7030AA9D5BAED29CBCA62C7C /* Foundation.framework in Frameworks */,
+				19BA538805499648D66BA310 /* App.xcframework in Frameworks */,
+				41E03F9347316B53DECAEBBF /* Flutter.xcframework in Frameworks */,
+				C3BBA6BE84F1251C2B2C40E2 /* FlyingFox in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		07854B6503E7540DFB41851E = {
+			isa = PBXGroup;
+			children = (
+				7ED4A1693726693F37E90ABF /* Products */,
+				BF48D5A09DD9DBFC03BD2633 /* Frameworks */,
+				71C8A0547708694AB609B463 /* Engine */,
+				9023AC2CAA504734BAD1406C /* Sources */,
+				49EED5FE586B0AEF4A9B98BE /* Resources */,
+				884721B60DC994C3A04E88B6 /* Flutter */,
+			);
+			sourceTree = "<group>";
+		};
+		49EED5FE586B0AEF4A9B98BE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FE0C979CF4E8ABA17DCDE96B /* token.txt */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		71C8A0547708694AB609B463 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				EAD8542402682C9C9BA9DFEA /* AXClientSwizzler.swift */,
+				4EB650840097F6B722952EAE /* AXElement+XCTest.swift */,
+				B593C328EC4AA33CDF349136 /* AXElement.swift */,
+				0DAF091632D803F81945DD92 /* AXFrame.swift */,
+				63065E299F1A5D55C58C6E0C /* AppError.swift */,
+				99F4AE5D97952CD7256D4DBA /* Bridging-Header.h */,
+				A26C435D3015DC71DA019BE1 /* XCAXClient_iOS+FBSnapshotReqParams.h */,
+				04BE05060F5D6F47E9E4D1C1 /* XCAXClient_iOS+FBSnapshotReqParams.m */,
+				FC4C607A43F9700C66F683AC /* XCUIApplication+FBQuiescence.h */,
+				24681097E1D78A780AD526BA /* XCUIApplication+FBQuiescence.m */,
+				957CB766B47E9C6880DF6985 /* XCUIApplication+Helper.h */,
+				3F6028A86E0D91F7C5ED9D6B /* XCUIApplication+Helper.m */,
+				4E65E8EF05632CF1AE56DC95 /* XCUIApplicationProcess+FBQuiescence.h */,
+				8C2F476FEEAA41D5FB650079 /* XCUIApplicationProcess+FBQuiescence.m */,
+				31DB1BFDDF06523193BC33BF /* ElementType.swift */,
+				50E403EAC838AB69C518F107 /* EventRecord.swift */,
+				D466D159080482A2FD5AE909 /* HostedHierarchy.swift */,
+				AE0B28195DF7E275ACB8FCA5 /* KeyModifierFlags.swift */,
+				CBF0E3D2DA427A9B4447094D /* Logger.swift */,
+				A51A041B8E34711A66135D4B /* PointerEventPath.swift */,
+				2DDAFDEB3CF8CBEA33FBF758 /* CDStructures.h */,
+				64A28FBDF9719D7378F338B2 /* NSString-XCTAdditions.h */,
+				087785502D498BE2DDEE5338 /* NSValue-XCTestAdditions.h */,
+				1345422D4B46402BA28BD1A8 /* UIGestureRecognizer-RecordingAdditions.h */,
+				C58C4907D4BD0A7922498889 /* UILongPressGestureRecognizer-RecordingAdditions.h */,
+				5B2AAA880783B792340BA6B2 /* UIPanGestureRecognizer-RecordingAdditions.h */,
+				F04892EBE931D476724F4817 /* UIPinchGestureRecognizer-RecordingAdditions.h */,
+				600527F743BFF820013546F2 /* UISwipeGestureRecognizer-RecordingAdditions.h */,
+				ADCBACD4F8D06E552A9378D9 /* UITapGestureRecognizer-RecordingAdditions.h */,
+				7406E0232051A720B6AAB727 /* XCAXClient_iOS.h */,
+				245179D4CFC52EBEB7015AA1 /* XCActivityRecord.h */,
+				BA05C6F7A3DB6C4B3330F706 /* XCApplicationMonitor.h */,
+				98F6AD4716535FFAFC8486C9 /* XCApplicationMonitor_iOS.h */,
+				48CCCF397F37277D89A02ED5 /* XCApplicationQuery.h */,
+				80BF976051E878492853F13F /* XCDebugLogDelegate-Protocol.h */,
+				B9EDA0B6C3F27980179692F9 /* XCEventGenerator.h */,
+				820103C1AF5FEB5FCC2990BC /* XCKeyMappingPath.h */,
+				62A417263EEC75758EF96ECB /* XCKeyboardInputSolver.h */,
+				5E98CE910BF214F1CA45ED3C /* XCKeyboardKeyMap.h */,
+				76804B730CAAFEF5332E5055 /* XCKeyboardLayout.h */,
+				ABF538931F2F1CABD708002E /* XCPointerEvent.h */,
+				2D87EF25CD0857420C203A2F /* XCPointerEventPath.h */,
+				F0C1B26638943C9DABC88E55 /* XCSourceCodeRecording.h */,
+				EF801CFF464B994246667E3D /* XCSourceCodeTreeNode.h */,
+				95E511D6609361DE25722265 /* XCSourceCodeTreeNodeEnumerator.h */,
+				86EE3097120ED3A7823CAD01 /* XCSymbolicationRecord.h */,
+				30F6CB3D24310CB4A3E99DBD /* XCSymbolicatorHolder.h */,
+				819FBA5B1FA2645EB1BC3E54 /* XCSynthesizedEventRecord.h */,
+				48FEB870068ACE7FAB98366E /* XCTAXClient-Protocol.h */,
+				939E865AB59C50DE55E55F12 /* XCTAsyncActivity-Protocol.h */,
+				64B9713BA139AA86B65EDECC /* XCTAsyncActivity.h */,
+				56EEFD780497A5B1D2895536 /* XCTAutomationTarget-Protocol.h */,
+				425CE49B83F7FE6F2AD3EC79 /* XCTDarwinNotificationExpectation.h */,
+				2D6F3B6211D4E204AD545141 /* XCTElementSetTransformer-Protocol.h */,
+				91BDC8F89A1F29A7C643DC45 /* XCTKVOExpectation.h */,
+				9E8B0E73A1B3C54BF53795B0 /* XCTMetric.h */,
+				38607A4B363EE732159AE6FE /* XCTNSNotificationExpectation.h */,
+				EDE527183D62E1F0AF7B1057 /* XCTNSPredicateExpectation.h */,
+				3857B09EBC92B5128DA53856 /* XCTNSPredicateExpectationObject-Protocol.h */,
+				118F1F0DC24B1CEFAFB4B70C /* XCTRunnerAutomationSession.h */,
+				B024BABFFB732814952554AE /* XCTRunnerDaemonSession.h */,
+				1C92EB0376AE80A62C7DFE1C /* XCTRunnerIDESession.h */,
+				B4B0D8FA60F3FC8937A0A368 /* XCTTestRunSession.h */,
+				F78638EE9A2219BAA09F173D /* XCTTestRunSessionDelegate-Protocol.h */,
+				A98EF1889BF9CB72E8E5A746 /* XCTUIApplicationMonitor-Protocol.h */,
+				250464941BDF4B4CCAD77D44 /* XCTWaiter.h */,
+				7D6E14063E9144822A59F051 /* XCTWaiterDelegate-Protocol.h */,
+				86D60ACBA9F6CC38FEEE4007 /* XCTWaiterDelegatePrivate-Protocol.h */,
+				FF9A2D967DA58F14DEF2FB69 /* XCTWaiterManagement-Protocol.h */,
+				4665A96EA9CBBF26F4716DF6 /* XCTWaiterManager.h */,
+				4301D216895DE34D1053735E /* XCTest.h */,
+				934DEB869D948B763AFBAD40 /* XCTestCase.h */,
+				1335671CDBF69754EB541CBA /* XCTestCaseRun.h */,
+				D071461E78E60FDC39109B47 /* XCTestCaseSuite.h */,
+				45B49F1D70E096FAA9D3F950 /* XCTestConfiguration.h */,
+				D72F456367CA77B29F33F9B8 /* XCTestContext.h */,
+				EAC296A98815081A5FF8102E /* XCTestContextScope.h */,
+				BC53FC8F096221F2F80B2DEB /* XCTestDriver.h */,
+				AE7E19EFA732EFF5A11DE202 /* XCTestDriverInterface-Protocol.h */,
+				2A98885C0186B40705979134 /* XCTestExpectation.h */,
+				319C4F2B63DB44F6248FEF85 /* XCTestExpectationDelegate-Protocol.h */,
+				DA37A7C66CD0BC80CAFD69E4 /* XCTestExpectationWaiter.h */,
+				5BC4049E36FFB9DCCC3165D0 /* XCTestLog.h */,
+				AD1C402D2CC27DDAD180A005 /* XCTestManager_IDEInterface-Protocol.h */,
+				9E8B24F49A00A9A625A167DA /* XCTestManager_ManagerInterface-Protocol.h */,
+				41A5A7728D653451B635164F /* XCTestManager_TestsInterface-Protocol.h */,
+				D020AF7D02FA16EE59C7B2E6 /* XCTestMisuseObserver.h */,
+				725715B3070E4CFC8CF976BE /* XCTestObservation-Protocol.h */,
+				C0FBC55280C13831585E4198 /* XCTestObservationCenter.h */,
+				3BFE96BE3FDC667827585572 /* XCTestObserver.h */,
+				62DEB318F833988D7126F3AE /* XCTestProbe.h */,
+				96CB7CC53EDBD12C94E6685D /* XCTestRun.h */,
+				1235FB2FDDB9886ADDC8C781 /* XCTestSuite.h */,
+				07B9F19868D101A32A11E91D /* XCTestSuiteRun.h */,
+				64EA448ABE78850B9B2E164D /* XCTestWaiter.h */,
+				2CDAA1F10EE94F2BFDAA2E6C /* XCUIApplication.h */,
+				DD129FE75D222834692BD3BB /* XCUIApplicationImpl.h */,
+				AA326D740DD6284FCC804B58 /* XCUIApplicationProcess.h */,
+				167399AF16D9D51CAAD4FB2E /* XCUICoordinate.h */,
+				14DFD93BB985498DD4F0E1C4 /* XCUIDevice.h */,
+				1C65D58D1FCEE65381ACA99D /* XCUIElement.h */,
+				4120C8DBDFFD0DB9D01D0EB9 /* XCUIElementAsynchronousHandlerWrapper.h */,
+				DBC2B4B6C16C74EA086429EA /* XCUIElementHitPointCoordinate.h */,
+				605CD28F3106C9F9509BFFA2 /* XCUIElementQuery.h */,
+				A17CBFF69BA003FFB4C468F2 /* XCUIHitPointResult.h */,
+				4FB1FDEAC50C18A194464ACD /* XCUIRecorderNodeFinder.h */,
+				D7B93DA597608D20153F03FF /* XCUIRecorderNodeFinderMatch.h */,
+				77CD82909CAA6D3304C9FE59 /* XCUIRecorderTimingMessage.h */,
+				EE352C8BC0B487D5B026A5BF /* XCUIRecorderUtilities.h */,
+				9A546ED5F792BA397565DF5D /* XCUIScreen.h */,
+				2E734FB81838221F9F81A8D1 /* XCUIScreenDataSource-Protocol.h */,
+				67A22AD2AE66B549B053E846 /* _XCInternalTestRun.h */,
+				48EF30136C993D3D3847E183 /* _XCKVOExpectationImplementation.h */,
+				9C876BB87AAD4C473CF78334 /* _XCTDarwinNotificationExpectationImplementation.h */,
+				7F88542D0E0C01D1D053FB85 /* _XCTNSNotificationExpectationImplementation.h */,
+				EF63E4CD99A617D6FC95EF23 /* _XCTNSPredicateExpectationImplementation.h */,
+				34AE5570483AB4401D951061 /* _XCTWaiterImpl.h */,
+				6DC85B126F55332103AE0E37 /* _XCTestCaseImplementation.h */,
+				18B5F1A9A82014CEFC890553 /* _XCTestCaseInterruptionException.h */,
+				55F52FE8DE8319531EF18710 /* _XCTestExpectationImplementation.h */,
+				DD86E8EB96F7301A6A9E604F /* _XCTestImplementation.h */,
+				951095CC4671619D73BE616A /* _XCTestObservationCenterImplementation.h */,
+				40288A35B20A2515F7999D17 /* _XCTestSuiteImplementation.h */,
+				D75FFBF88C44FED1F0146BEE /* RunnerDaemonProxy.swift */,
+				D89413A609F8CBF3CFDADF0D /* RunningApp.swift */,
+				2B2D4695ADD1D6116AE20804 /* ScreenReader.swift */,
+				4131EFB07D42A091DFB4D934 /* ScreenSizeHelper.swift */,
+				5A21CB0418283F7D0906702E /* StringExtensions.swift */,
+				5FCFF2639734FB18BDA0CD77 /* TextInputHelper.swift */,
+				8531E2D72D0988CB577EB7D9 /* AXClientProxy.h */,
+				118582A327ACC78CFCAC8E77 /* AXClientProxy.m */,
+				E47DA61A9532C190BC18D4E1 /* FBConfiguration.h */,
+				C9B6F4F4951BE29F37E427D9 /* FBConfiguration.m */,
+				5C5791120304976FB7F7CE8C /* FBLogger.h */,
+				7A07712D72F2ACBA3FD80CCE /* FBLogger.m */,
+				1F85CAB469DBCB326867ACC3 /* XCAccessibilityElement.h */,
+				4439884AFE6AFBDA02006BE0 /* XCTestDaemonsProxy.h */,
+				A400C937CF5EDDD604E4D903 /* XCTestDaemonsProxy.m */,
+				7E5CBDB4422EBD32778CD76F /* XCUIElement+Extensions.swift */,
+			);
+			name = Engine;
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		7ED4A1693726693F37E90ABF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				70818C4523EAD32515C1B5DD /* TapRunner.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		884721B60DC994C3A04E88B6 /* Flutter */ = {
+			isa = PBXGroup;
+			children = (
+				73B320C54F1D7377B29E729D /* App.xcframework */,
+				8FB1034E203E530F57DA7256 /* Flutter.xcframework */,
+			);
+			name = Flutter;
+			sourceTree = "<group>";
+		};
+		9023AC2CAA504734BAD1406C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0A291FB021FA7FE415C629D1 /* Commands.swift */,
+				BC50016E145795DB89CADD9C /* FlowRunner.swift */,
+				0F622096CEA7651C5BE30597 /* Phone.swift */,
+				D9723C5F7CAEE926327EA08B /* RunManager.swift */,
+				C23BD98FEF1C680E648F265D /* SelfTests.swift */,
+				63E3125B31A10F9307DA58A0 /* Server.swift */,
+				7CDB8BB8C4991B7CEF9ACD18 /* FlowScript.swift */,
+				1FAE3159C6740071F823CF19 /* ElementQuery.swift */,
+				EE7CBC67BAA75AC7E57AF771 /* FlowFiles.swift */,
+				A5BE89986B8807395FD2F19A /* Awake.swift */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		BF48D5A09DD9DBFC03BD2633 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C94076BD919305A9039A88B3 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C94076BD919305A9039A88B3 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				F5547C52113C777D1C3C8B16 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		57E1948231FE20A4B8A2952C /* TapRunner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1034947E2EEAB8875364F11C /* Build configuration list for PBXNativeTarget "TapRunner" */;
+			buildPhases = (
+				5EF1C4C418ADA796E08F1BEC /* Sources */,
+				721073718ECD68D7CDF2BED1 /* Frameworks */,
+				F67393CC761A537B0562B64C /* Resources */,
+				90EC5E13BD3A53C9E1C0DCDC /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TapRunner;
+			packageProductDependencies = (
+				31080AB3765284F14DF14F93 /* FlyingFox */,
+			);
+			productName = TapRunner;
+			productReference = 70818C4523EAD32515C1B5DD /* TapRunner.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2BF03C490F8F980AA1F6B0C7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 18E546DB2B94719C16594639 /* Build configuration list for PBXProject "TapRunner" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 07854B6503E7540DFB41851E;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				B1A6E76B0D061EE1957A8A92 /* XCRemoteSwiftPackageReference "FlyingFox" */,
+			);
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 7ED4A1693726693F37E90ABF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				57E1948231FE20A4B8A2952C /* TapRunner */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F67393CC761A537B0562B64C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				158B03EB5D0F44D37182241F /* token.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5EF1C4C418ADA796E08F1BEC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC874A44CC677BD4FDCE8A3E /* Commands.swift in Sources */,
+				215BD5CA5B94F35FB4593247 /* FlowRunner.swift in Sources */,
+				98AF8013EDB51FF003427612 /* Phone.swift in Sources */,
+				2DE003D7DC9DC04102320BFD /* RunManager.swift in Sources */,
+				C518CD4F7C1979CCC27A2E12 /* SelfTests.swift in Sources */,
+				1C46D1A22AD797E671FAFFAD /* Server.swift in Sources */,
+				C0F5E8CC8039719746453B0E /* AXClientSwizzler.swift in Sources */,
+				B6B14BD3A5DC7374BFFF29E1 /* AXElement+XCTest.swift in Sources */,
+				CE1D65E698722C994CAD4864 /* AXElement.swift in Sources */,
+				5291C8E14D6DAE34345A6180 /* AXFrame.swift in Sources */,
+				1EA2FD3DE29DAC8935994197 /* AppError.swift in Sources */,
+				FE4443A4ECBB2FDE36F3CCE2 /* XCAXClient_iOS+FBSnapshotReqParams.m in Sources */,
+				D7FA080F975DEA6C740C4684 /* XCUIApplication+FBQuiescence.m in Sources */,
+				B50E44DAF978B154DF764861 /* XCUIApplication+Helper.m in Sources */,
+				0BBB2F35D293B1B460833E00 /* XCUIApplicationProcess+FBQuiescence.m in Sources */,
+				F08450DF8B1A199CB6CF9D36 /* ElementType.swift in Sources */,
+				C318CED6F7DD7112A495248B /* EventRecord.swift in Sources */,
+				4C554DCF3712CE368258B63B /* HostedHierarchy.swift in Sources */,
+				F9CF5CDE3BE87FA2C26D31F4 /* KeyModifierFlags.swift in Sources */,
+				F588C640BFE506E4B8108B27 /* Logger.swift in Sources */,
+				3BEC37C73DAD71621CC4586D /* PointerEventPath.swift in Sources */,
+				E45DE331DE7E3E063902F7D8 /* RunnerDaemonProxy.swift in Sources */,
+				9FAA2405F15EDCCF35D8092E /* RunningApp.swift in Sources */,
+				AEF4794824DA66F917EF524F /* ScreenReader.swift in Sources */,
+				D208BD41DE804BF38ED216D0 /* ScreenSizeHelper.swift in Sources */,
+				123731EAEEA97BA995C6BBC0 /* StringExtensions.swift in Sources */,
+				4615865E642BF4779F8FBF5C /* TextInputHelper.swift in Sources */,
+				39F46EAD02E5EE99A0198E46 /* AXClientProxy.m in Sources */,
+				5081B676C0118B1820F8310D /* FBConfiguration.m in Sources */,
+				4EB1ED66F8F0B857C1201932 /* FBLogger.m in Sources */,
+				EFF582F4BF96FB7ACE284BD1 /* XCTestDaemonsProxy.m in Sources */,
+				F5EC90BD4DB2B9086BBB908D /* XCUIElement+Extensions.swift in Sources */,
+				0DB7BD25959481E28A849AAE /* FlowScript.swift in Sources */,
+				D82F18B98979DF01E3C537DC /* ElementQuery.swift in Sources */,
+				2DDDBB55D6AD71C379CAEF4D /* FlowFiles.swift in Sources */,
+				A17E7A8FB88421BB7CAE419A /* Awake.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1F0BE0006DD47FBF5204E25F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9832CE334734B93F1BA073D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A2C308F0AC05BA489804EF18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 2QV626VCUX;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.taprunner.app;
+				PRODUCT_NAME = TapRunner;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Engine/Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				USES_XCTRUNNER = YES;
+			};
+			name = Debug;
+		};
+		CF7BDD626D6CAA61435572C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 2QV626VCUX;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.taprunner.app;
+				PRODUCT_NAME = TapRunner;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Engine/Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				USES_XCTRUNNER = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1034947E2EEAB8875364F11C /* Build configuration list for PBXNativeTarget "TapRunner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CF7BDD626D6CAA61435572C1 /* Release */,
+				A2C308F0AC05BA489804EF18 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		18E546DB2B94719C16594639 /* Build configuration list for PBXProject "TapRunner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F0BE0006DD47FBF5204E25F /* Debug */,
+				9832CE334734B93F1BA073D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B1A6E76B0D061EE1957A8A92 /* XCRemoteSwiftPackageReference "FlyingFox" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swhitty/FlyingFox";
+			requirement = {
+				kind = exactVersion;
+				version = 0.22.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		31080AB3765284F14DF14F93 /* FlyingFox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B1A6E76B0D061EE1957A8A92 /* XCRemoteSwiftPackageReference "FlyingFox" */;
+			productName = FlyingFox;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2BF03C490F8F980AA1F6B0C7 /* Project object */;
+}
