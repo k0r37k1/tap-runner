@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Steuert das iPhone über den Tap-Runner-Treiber (USB oder WLAN). Hilfe: tool/tap help"""
-import base64, http.client, json, os, subprocess, sys, tempfile, time
+import base64, http.client, json, os, subprocess, sys, tempfile
 
 HELP = """tool/tap BEFEHL [Angaben]   Koordinaten sind Bildschirmpunkte, wie von 'look' ausgegeben.
 
@@ -17,8 +17,7 @@ HELP = """tool/tap BEFEHL [Angaben]   Koordinaten sind Bildschirmpunkte, wie von
   launch BUNDLE_ID [--restart] | close BUNDLE_ID | url LINK | wait SEKUNDEN
   wake                        Bildschirm wecken und 30 Sekunden auf Face ID oder Code warten
   status | stop               laufenden Flow ansehen oder stoppen
-  start                       Tap Runner starten, auch nachdem der Nutzer ihn beendet hat
-  quit                        Tap Runner beenden; der nächste Befehl startet ihn wieder
+  quit                        Tap Runner ausschalten; einschalten kann ihn nur der Nutzer am iPhone
 
 Nach jeder Aktion kommt automatisch die Ausgabe von 'look' (abschalten mit --quiet)."""
 
@@ -33,11 +32,7 @@ COMMANDS = {
 }
 TEXT_ARGS = {"direction", "text", "key", "button", "bundle_id", "url"}
 PORT = 22087
-PROCESS = "xcodebuild test-without-building -project driver/TapRunner.xcodeproj"
 DRIVER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "driver")
-
-# Exists from the first connection until "quit": then a missing app means that the owner ended it.
-CONNECTED = os.path.join(DRIVER, "build", "connected")
 
 
 def tunnel():
@@ -62,41 +57,19 @@ def find_device():
     return None, None
 
 
-def running():
-    return subprocess.run(["pgrep", "-f", PROCESS], stdout=subprocess.DEVNULL).returncode == 0
-
-
-def connect(start=False):
-    """Open connection to Tap Runner; starts it on the iPhone first if it is not running."""
-    log = os.path.join(DRIVER, "build", "driver.log")
-    was_connected = os.path.exists(CONNECTED)
-    end = time.time() + 60
-    started = False
-    while True:
-        address = tunnel()
-        if address:
-            conn = http.client.HTTPConnection(address, PORT, timeout=5)
-            try:
-                conn.connect()
-                conn.sock.settimeout(90)
-                open(CONNECTED, "w").close()
-                return conn
-            except OSError:
-                conn.close()
-        if was_connected and not start:
-            sys.exit("Tap Runner wurde auf dem iPhone beendet. Frag den Nutzer, bevor du ihn mit 'tool/tap start' neu startest.")
-        if not running():
-            if started:
-                sys.exit(f"Tap Runner ließ sich nicht starten. Details: {os.path.normpath(log)}")
-            print("Tap Runner startet. Bitte das iPhone entsperren.", file=sys.stderr)
-            with open(log, "w") as out:
-                subprocess.Popen([os.path.join(DRIVER, "..", "tool", "driver.sh")], stdin=subprocess.DEVNULL,
-                                 stdout=out, stderr=out, start_new_session=True)
-            started = True
-            time.sleep(3)
-        if time.time() > end:
-            sys.exit("Tap Runner antwortet noch nicht. Entsperre das iPhone und versuche es noch einmal.")
-        time.sleep(1)
+def connect():
+    """Open connection to Tap Runner. Only the owner switches it on, by tapping its icon; nothing here may start it."""
+    address = tunnel()
+    if address:
+        conn = http.client.HTTPConnection(address, PORT, timeout=5)
+        try:
+            conn.connect()
+            conn.sock.settimeout(90)
+            return conn
+        except OSError:
+            conn.close()
+    sys.exit("Tap Runner ist aus oder das iPhone nicht erreichbar. Einschalten kann ihn nur der Nutzer: "
+             "auf dem iPhone auf das App-Symbol tippen. Warte darauf und nimm keinen anderen Weg.")
 
 
 def call(method, path, body=None):
@@ -112,7 +85,7 @@ def call(method, path, body=None):
     except (OSError, http.client.HTTPException) as e:
         sys.exit(f"Tap Runner antwortet nicht ({e}). Ist das iPhone entsperrt?")
     if response.status == 401:
-        sys.exit("Token passt nicht. Führe tool/install.sh aus und starte den Treiber neu.")
+        sys.exit("Token passt nicht. Tap Runner muss mit tool/install.sh neu installiert werden.")
     if response.status == 403:
         sys.exit("Tap Runner hat die Verbindung abgelehnt.")
     try:
@@ -143,21 +116,9 @@ def main(argv):
         return print(HELP)
     if name == "look":
         return look()
-    if name == "start":
-        connect(start=True).close()
-        return look()
     if name == "quit":
-        address = tunnel()
-        try:
-            if address:
-                http.client.HTTPConnection(address, PORT, timeout=3).connect()
-                call("POST", "/quit", {})
-        except OSError:
-            pass
-        subprocess.run(["pkill", "-INT", "-f", PROCESS])
-        if os.path.exists(CONNECTED):
-            os.remove(CONNECTED)
-        return print("Tap Runner beendet.")
+        call("POST", "/quit", {})
+        return print("Tap Runner ist aus.")
     if name in ("status", "stop"):
         return print(json.dumps(call(*(("GET", "/run") if name == "status" else ("POST", "/run/stop", {}))), ensure_ascii=False, indent=1))
     if name not in COMMANDS:

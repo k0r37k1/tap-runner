@@ -16,6 +16,8 @@ final class TapRunner: XCTestCase {
 
     @MainActor
     func testServe() async throws {
+        // Only a tap on the icon switches Tap Runner on, never a start from the Mac through Xcode.
+        try XCTSkipIf(ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil)
         continueAfterFailure = true
         let bundle = Bundle(for: Self.self)
         guard let url = bundle.url(forResource: "token", withExtension: "txt") else { throw PhoneError("token.txt fehlt") }

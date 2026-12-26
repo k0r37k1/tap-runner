@@ -6,7 +6,17 @@ Du steuerst das echte iPhone des Nutzers mit dem Befehl `tool/tap` in der Shell.
 2. Handle mit einem Befehl, zum Beispiel `tool/tap tap 196 420`. Danach kommt automatisch der neue Bildschirm.
 3. Prüfe das Ergebnis, bevor du weitermachst. `tool/tap help` listet alle Befehle.
 
-`tool/tap` startet Tap Runner bei Bedarf selbst. Das iPhone muss dafür entsperrt sein; bitte den Nutzer darum, wenn es gesperrt ist. `tool/tap quit` beendet Tap Runner. Der Nutzer beendet ihn auf dem iPhone, indem er das App-Symbol gedrückt hält und Stop tippt. Das heißt Stopp: Starte ihn erst wieder, wenn der Nutzer zustimmt. Ist die App nicht installiert, führe `tool/install.sh` aus. Nach Codeänderungen vorher `tool/install.sh`. Braucht deine Sandbox eine Freigabe für `xcrun` oder das Netzwerk, bitte den Nutzer darum.
+## Ein und aus
+
+Tap Runner ist ein Schalter in der Hand des Nutzers. Ein: Er tippt auf dem iPhone auf das App-Symbol. Aus: Er hält das Symbol gedrückt und tippt Stop.
+
+- Ist Tap Runner aus, tust du nichts mit ihm: nicht benutzen, nicht starten, nicht installieren, nicht testen. Sag dem Nutzer, dass er auf das Symbol tippen muss, und warte.
+- Umgeh das nicht, auch nicht mit `devicectl`, `xcodebuild`, dem MCP-Server `xcode` oder der iPhone-Synchronisierung.
+- Was nichts mit Tap Runner zu tun hat, darfst du weiter tun. Code ändern und am Mac bauen geht auch.
+- `tool/tap quit` schaltet ihn aus. Nutze das, wenn deine Aufgabe erledigt ist.
+- Nach Codeänderungen installiert `tool/install.sh` die neue Fassung, nur solange Tap Runner ein ist. Danach ist er aus. Nur wenn die App noch gar nicht auf dem iPhone ist, geht es ohne.
+
+Das iPhone muss entsperrt sein. Braucht deine Sandbox eine Freigabe für `xcrun` oder das Netzwerk, bitte den Nutzer darum.
 
 ## Regeln
 

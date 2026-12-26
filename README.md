@@ -6,11 +6,14 @@ Steuert das eigene iPhone: per KI-Sitzung am Mac (Claude, GPT, Grok, Gemini) ode
 
 Voraussetzungen: Mac mit Xcode und Flutter, iPhone im Entwicklermodus, dein Apple-Team im Projekt `driver/TapRunner.xcodeproj`.
 
-    tool/install.sh   # bauen und installieren, auch nach Codeänderungen
+    tool/install.sh   # bauen und installieren
 
-Gestartet wird automatisch: Der erste Befehl deiner KI startet Tap Runner im Hintergrund, das iPhone muss dabei entsperrt sein. `tool/tap quit` beendet ihn.
+## Ein und aus
 
-Du kannst Tap Runner auch selbst starten: Tippe auf dem iPhone auf das App-Symbol. Dafür braucht es weder Xcode noch einen Prozess auf dem Mac. **Halte das App-Symbol gedrückt und tippe auf Stop**, um die Verbindung zu beenden, auch mitten in einer Aufgabe.
+- **Ein:** auf dem iPhone auf das App-Symbol tippen. Dafür braucht es weder Xcode noch einen Prozess auf dem Mac.
+- **Aus:** das App-Symbol gedrückt halten und auf Stop tippen, auch mitten in einer Aufgabe.
+
+Solange Tap Runner aus ist, kann keine KI ihn benutzen, und `tool/tap` und `tool/install.sh` brechen ab. Vom Mac aus einschalten geht nicht. Eine neue Fassung lässt sich nur installieren, solange er ein ist; danach ist er aus. Nur die erste Installation geht ohne.
 
 Nach einem Neustart des iPhones muss es einmal mit dem Mac verbunden sein, bevor der Start über das Symbol geht.
 
@@ -37,6 +40,7 @@ Nicht möglich auf einem echten iPhone: Daten oder Rechte anderer Apps ändern (
 
 ## Grenzen
 
+- Der Schalter schützt vor versehentlicher Nutzung. Wer vollen Zugriff auf deinen Mac und das gekoppelte iPhone hat, kann Apps auch mit Apples Werkzeugen starten.
 - Solange Tap Runner läuft, versucht die App das iPhone wach zu halten. Das kostet Akku. Beenden mit Stop am App-Symbol oder `tool/tap quit`. `tool/tap wake` weckt ein gesperrtes iPhone, entsperren musst du selbst.
 - Code, Face ID und Zahlungen kann nur der Nutzer bestätigen.
 - Nicht für App Store oder TestFlight: Die App nutzt Apples Testschnittstellen.
