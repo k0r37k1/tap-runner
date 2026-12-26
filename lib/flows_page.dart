@@ -129,13 +129,69 @@ class FlowEditor extends StatefulWidget {
   State<FlowEditor> createState() => _FlowEditorState();
 }
 
-class _FlowEditorState extends State<FlowEditor> {
+class _FlowEditorState extends State<FlowEditor> with WidgetsBindingObserver {
   late File? _file = widget.file;
   late final _name = TextEditingController(text: _file == null ? '' : flowName(_file!));
   late final _text = TextEditingController(text: widget.text);
+  late var _saved = (_name.text, _text.text);
+  File? _draft;
+
+  bool get _unsaved => (_name.text, _text.text) != _saved;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  /// Stop on the app icon ends the app at once, so unsaved text goes into a draft of its own before that.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.hidden || !_unsaved) return;
+    try {
+      (_draft ??= _newDraft()).writeAsStringSync(_text.text, flush: true);
+    } on FileSystemException catch (e) {
+      debugPrint('Entwurf nicht gesichert: ${e.message}');
+    }
+  }
+
+  File _newDraft() {
+    for (var i = 1; ; i++) {
+      final file = File('${widget.documents}/Entwurf${i == 1 ? '' : ' $i'}.yaml');
+      if (!file.existsSync()) return file;
+    }
+  }
+
+  void _dropDraft() {
+    final draft = _draft;
+    _draft = null;
+    if (draft != null && draft.existsSync()) draft.deleteSync();
+  }
+
+  Future<void> _confirmDiscard() async {
+    final discard = await showCupertinoDialog<bool>(
+      context: context,
+      builder: (context) => CupertinoAlertDialog(
+        title: const Text('Änderungen verwerfen?'),
+        content: const Text('Der Flow ist noch nicht gesichert.'),
+        actions: [
+          CupertinoDialogAction(onPressed: () => Navigator.pop(context, false), child: const Text('Weiter bearbeiten')),
+          CupertinoDialogAction(
+            isDestructiveAction: true,
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Verwerfen'),
+          ),
+        ],
+      ),
+    );
+    if (discard != true || !mounted) return;
+    _dropDraft();
+    Navigator.pop(context);
+  }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _name.dispose();
     _text.dispose();
     super.dispose();
@@ -159,6 +215,8 @@ class _FlowEditorState extends State<FlowEditor> {
       } else {
         await old.writeAsString(_text.text, flush: true);
       }
+      _dropDraft();
+      if (mounted) setState(() => _saved = (_name.text, _text.text));
       return true;
     } on FormatException catch (e) {
       if (mounted) await showError(context, e);
@@ -198,6 +256,7 @@ class _FlowEditorState extends State<FlowEditor> {
     if (sure != true) return;
     try {
       await _file?.delete();
+      _dropDraft();
       if (mounted) Navigator.pop(context);
     } on FileSystemException catch (e) {
       if (mounted) await showError(context, 'Nicht gelöscht: ${e.message}');
@@ -205,58 +264,68 @@ class _FlowEditorState extends State<FlowEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => CupertinoPageScaffold(
-    navigationBar: CupertinoNavigationBar(
-      middle: const Text('Flow'),
-      trailing: CupertinoButton(
-        padding: EdgeInsets.zero,
-        onPressed: () async {
-          if (await _save() && context.mounted) Navigator.pop(context);
-        },
-        child: const Text('Sichern'),
-      ),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([_name, _text]),
+    builder: (context, page) => PopScope(
+      canPop: !_unsaved,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmDiscard();
+      },
+      child: page!,
     ),
-    child: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            CupertinoTextField(controller: _name, placeholder: 'Name', padding: const EdgeInsets.all(12)),
-            const SizedBox(height: 12),
-            Expanded(
-              child: CupertinoTextField(
-                controller: _text,
-                expands: true,
-                maxLines: null,
-                autocorrect: false,
-                enableSuggestions: false,
-                smartQuotesType: SmartQuotesType.disabled,
-                smartDashesType: SmartDashesType.disabled,
-                textCapitalization: TextCapitalization.none,
-                textAlignVertical: TextAlignVertical.top,
-                padding: const EdgeInsets.all(12),
-                style: const TextStyle(fontFamily: 'Menlo', fontSize: 14),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                if (_file != null)
-                  CupertinoButton(
-                    onPressed: _delete,
-                    child: const Icon(
-                      CupertinoIcons.trash,
-                      color: CupertinoColors.destructiveRed,
-                      semanticLabel: 'Flow löschen',
-                    ),
-                  ),
-                Expanded(
-                  child: CupertinoButton.filled(onPressed: _run, child: const Text('Ausführen')),
+    child: CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        middle: const Text('Flow'),
+        trailing: CupertinoButton(
+          padding: EdgeInsets.zero,
+          onPressed: () async {
+            if (await _save() && context.mounted) Navigator.pop(context);
+          },
+          child: const Text('Sichern'),
+        ),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              CupertinoTextField(controller: _name, placeholder: 'Name', padding: const EdgeInsets.all(12)),
+              const SizedBox(height: 12),
+              Expanded(
+                child: CupertinoTextField(
+                  controller: _text,
+                  expands: true,
+                  maxLines: null,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  smartQuotesType: SmartQuotesType.disabled,
+                  smartDashesType: SmartDashesType.disabled,
+                  textCapitalization: TextCapitalization.none,
+                  textAlignVertical: TextAlignVertical.top,
+                  padding: const EdgeInsets.all(12),
+                  style: const TextStyle(fontFamily: 'Menlo', fontSize: 14),
                 ),
-              ],
-            ),
-          ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  if (_file != null)
+                    CupertinoButton(
+                      onPressed: _delete,
+                      child: const Icon(
+                        CupertinoIcons.trash,
+                        color: CupertinoColors.destructiveRed,
+                        semanticLabel: 'Flow löschen',
+                      ),
+                    ),
+                  Expanded(
+                    child: CupertinoButton.filled(onPressed: _run, child: const Text('Ausführen')),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     ),
