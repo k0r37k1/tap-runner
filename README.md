@@ -13,7 +13,7 @@ Voraussetzungen: Mac mit Xcode und Flutter, iPhone im Entwicklermodus, dein Appl
 - **Ein:** auf dem iPhone auf das App-Symbol tippen. Dafür braucht es weder Xcode noch einen Prozess auf dem Mac.
 - **Aus:** das App-Symbol gedrückt halten und auf Stop tippen, auch mitten in einer Aufgabe.
 
-Solange Tap Runner aus ist, kann keine KI ihn benutzen, und `tool/tap` und `tool/install.sh` brechen ab. Vom Mac aus einschalten geht nicht. Eine neue Fassung lässt sich nur installieren, solange er ein ist; danach ist er aus. Nur die erste Installation geht ohne.
+Beides machst nur du. Solange Tap Runner aus ist, kann keine KI ihn benutzen, und `tool/tap` und `tool/install.sh` brechen ab. Solange er ein ist, bleibt er ein; einen Befehl zum Ausschalten gibt es für die KI nicht. Beim Installieren einer neuen Fassung beendet iOS ihn kurz, danach startet `tool/install.sh` ihn wieder. Nur die erste Installation geht im ausgeschalteten Zustand.
 
 Nach einem Neustart des iPhones muss es einmal mit dem Mac verbunden sein, bevor der Start über das Symbol geht.
 
@@ -41,7 +41,7 @@ Nicht möglich auf einem echten iPhone: Daten oder Rechte anderer Apps ändern (
 ## Grenzen
 
 - Der Schalter schützt vor versehentlicher Nutzung. Wer vollen Zugriff auf deinen Mac und das gekoppelte iPhone hat, kann Apps auch mit Apples Werkzeugen starten.
-- Solange Tap Runner läuft, versucht die App das iPhone wach zu halten. Das kostet Akku. Beenden mit Stop am App-Symbol oder `tool/tap quit`. `tool/tap wake` weckt ein gesperrtes iPhone, entsperren musst du selbst.
+- Solange Tap Runner läuft, versucht die App das iPhone wach zu halten. Das kostet Akku. Beenden mit Stop am App-Symbol. `tool/tap wake` weckt ein gesperrtes iPhone, entsperren musst du selbst.
 - Code, Face ID und Zahlungen kann nur der Nutzer bestätigen.
 - Nicht für App Store oder TestFlight: Die App nutzt Apples Testschnittstellen.
 - Teile der Steuerung stammen aus Maestro (Apache 2.0), siehe `driver/Engine/NOTICE.md` und `driver/Engine/LICENSE`.

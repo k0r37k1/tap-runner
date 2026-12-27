@@ -42,7 +42,7 @@ final class RunManager {
 /// The driver's HTTP routes.
 @MainActor
 struct TapRunnerHandler: HTTPHandler {
-    static let paths = ["GET /run", "POST /run/flow", "POST /run/stop", "GET /observe", "POST /command", "POST /quit"]
+    static let paths = ["GET /run", "POST /run/flow", "POST /run/stop", "GET /observe", "POST /command"]
 
     func handleRequest(_ request: HTTPRequest) async throws -> HTTPResponse {
         do {
@@ -75,13 +75,12 @@ struct TapRunnerHandler: HTTPHandler {
             try await Commands.run(Commands.string(body, "name"), body["args"] as? [String: Any] ?? [:])
             try await Phone.settle()
             if let issue = TapRunner.lastIssue { throw PhoneError(issue) }
-        case "/quit": Self.quit()
         default: break
         }
         return run.state.merging(["locked": Awake.isLocked]) { $1 }
     }
 
-    /// Ends the app, and with it every connection, right after the answer is sent.
+    /// Ends the app, and with it every connection. Only for the owner's Stop on the icon, never for a request.
     static func quit() {
         print("QUIT")
         StopAction.remove()
