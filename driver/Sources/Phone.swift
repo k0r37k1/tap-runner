@@ -32,10 +32,12 @@ enum Phone {
 
     static func foregroundApp() -> XCUIApplication { RunningApp.getForegroundApp() ?? springboard }
 
-    /// Tap Runner is this process. XCUITest would deadlock asking its own main thread, so iOS opens it instead.
-    static func showTapRunner() {
-        _ = workspace?.perform(NSSelectorFromString("openApplicationWithBundleID:"), with: Bundle.main.bundleIdentifier)
+    /// iOS opens the app. XCUITest's activate() would block the main thread, and with it every answer, for minutes.
+    private static func show(_ bundleId: String?) {
+        _ = workspace?.perform(NSSelectorFromString("openApplicationWithBundleID:"), with: bundleId)
     }
+
+    static func showTapRunner() { show(Bundle.main.bundleIdentifier) }
 
     private static var workspace: NSObject? {
         (NSClassFromString("LSApplicationWorkspace") as? NSObject.Type)?
@@ -106,15 +108,18 @@ enum Phone {
         }
     }
 
-    static func thumbnail() -> Data? { render(CGSize(width: 48, height: 104)).pngData() }
+    static func thumbnail() -> UIImage { render(CGSize(width: 48, height: 104)) }
+
+    /// Faint flicker does not count: widgets on the Home Screen never stand completely still.
+    static func looksSame(_ a: UIImage, _ b: UIImage) -> Bool { (try? FlowFiles.similarity(a, b)) == 100 }
 
     /// Waits until two consecutive thumbnails match, at most `timeout` seconds.
     static func settle(timeout: TimeInterval = 3) async throws {
         let end = Date().addingTimeInterval(timeout)
-        var last: Data?
+        var last: UIImage?
         while Date() < end {
             let now = thumbnail()
-            if now == last { return }
+            if let last, looksSame(now, last) { return }
             last = now
             try await Task.sleep(nanoseconds: 200_000_000)
         }
@@ -241,19 +246,18 @@ enum Phone {
 
     static func launch(_ bundleId: String, restart: Bool = false, arguments: [String] = []) async throws {
         if bundleId == Bundle.main.bundleIdentifier { return showTapRunner() }
-        // XCTest would treat a missing app as a failed test.
-        let installed = workspace?.perform(NSSelectorFromString("applicationIsInstalled:"), with: bundleId) != nil
-        guard installed || bundleId.hasPrefix("com.apple.") else { throw PhoneError("App \(bundleId) ist nicht installiert") }
         let app = XCUIApplication(bundleIdentifier: bundleId)
         if arguments.isEmpty {
             if restart { app.terminate() }
-            app.activate()
+            show(bundleId)
         } else {
             app.launchArguments = arguments
             app.launch()
         }
-        guard app.wait(for: .runningForeground, timeout: 10) else {
-            throw PhoneError("App \(bundleId) ließ sich nicht öffnen. Ist sie installiert?")
+        let end = Date().addingTimeInterval(10)
+        while app.state != .runningForeground {
+            guard Date() < end else { throw PhoneError("App \(bundleId) ließ sich nicht öffnen. Ist sie installiert?") }
+            try await Task.sleep(nanoseconds: 200_000_000)
         }
     }
 

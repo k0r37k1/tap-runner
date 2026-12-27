@@ -97,9 +97,9 @@ struct FlowRunner {
                 if i > 0 { try await sleep(seconds("delay", 100)) }
                 try await Phone.press(p)
             }
-            if before != nil {
+            if let before {
                 try await Phone.settle(timeout: 2)
-                if Phone.thumbnail() == before { try await Phone.press(p) }
+                if Phone.looksSame(Phone.thumbnail(), before) { try await Phone.press(p) }
             }
         case "doubleTapOn":
             let p = try await target(value)
